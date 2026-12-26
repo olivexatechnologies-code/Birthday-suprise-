@@ -1,1 +1,336 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for Aarushka 🎀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Bubblegum+Sans&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffe0eb, #ffc1d5, #fff0f5);
+  font-family: 'Comic Neue', cursive;
+  color: #9e5274;
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+}
+
+.page.active {
+  display: flex;
+  animation: appear 0.7s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255,255,255,0.78);
+  padding: 35px 25px;
+  border-radius: 30px;
+  box-shadow: 0 12px 35px rgba(185, 91, 132, 0.15);
+  border: 2px solid white;
+}
+
+h1, h2 {
+  font-family: 'Bubblegum Sans', cursive;
+  color: #d46d99;
+}
+
+h1 {
+  font-size: 43px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 19px;
+  line-height: 1.7;
+  margin: 15px 0;
+}
+
+.hand {
+  font-family: 'Gochi Hand', cursive;
+  font-size: 29px;
+  line-height: 1.55;
+}
+
+.emoji {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 27px;
+  margin: 10px 5px;
+  font-family: 'Bubblegum Sans', cursive;
+  font-size: 21px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+button:hover {
+  transform: scale(1.06);
+}
+
+.primary {
+  background: #ec8fb3;
+  color: white;
+  box-shadow: 0 5px 14px #e9a4c0;
+}
+
+.secondary {
+  background: #ffe1ec;
+  color: #b75d83;
+  border: 1px solid #f5b5ce;
+}
+
+.note {
+  background: #fff4f8;
+  border: 2px dashed #eda9c5;
+  border-radius: 22px;
+  padding: 24px 18px;
+  margin-top: 20px;
+  transform: rotate(-1deg);
+}
+
+.note h2 {
+  font-family: 'Bubblegum Sans', cursive;
+  font-size: 32px;
+}
+
+.note p {
+  font-family: 'Gochi Hand', cursive;
+  font-size: 27px;
+  line-height: 1.55;
+  color: #985875;
+}
+
+.note .signature {
+  font-family: 'Gochi Hand', cursive;
+  font-size: 30px;
+  text-align: right;
+}
+
+#noMessage {
+  display: none;
+  font-family: 'Gochi Hand', cursive;
+  font-size: 25px;
+  color: #b75d83;
+  margin-top: 20px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  font-size: 22px;
+  pointer-events: none;
+  animation: floatUp 7s linear infinite;
+  opacity: 0.65;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  15% { opacity: 0.7; }
+  100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+}
+
+.footer {
+  font-size: 14px;
+  color: #c47b9a;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: WELCOME -->
+<section class="page active" id="page1">
+  <div class="card">
+    <div class="emoji">🎀🧸</div>
+    <h1>Hey Aarushka!</h1>
+    <p class="hand">
+      I made a little something for you...
+      and I hope it makes you smile. ♡
+    </p>
+    <p>Are you ready for your surprise?</p>
+    <button class="primary" onclick="showPage(2)">
+      Open it ♡
+    </button>
+    <div class="footer">made with love and lots of pink 🎀</div>
+  </div>
+</section>
+
+<!-- PAGE 2: BIRTHDAY -->
+<section class="page" id="page2">
+  <div class="card">
+    <div class="emoji">🎂🌷</div>
+    <h1>Happy Birthday!</h1>
+    <p class="hand">
+      Wishing you endless happiness, beautiful memories,
+      lots of laughter and everything your heart wishes for.
+    </p>
+    <p>
+      Keep being your lovely, wonderful self. ♡
+    </p>
+    <button class="primary" onclick="showPage(3)">
+      One more thing...
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 3: TRANSITION -->
+<section class="page" id="page3">
+  <div class="card">
+    <div class="emoji">🦢💗</div>
+    <h1>Wait a second...</h1>
+    <p class="hand">
+      There's something I've wanted to tell you.
+      And I finally decided to ask.
+    </p>
+    <button class="primary" onclick="showPage(4)">
+      Tell me ♡
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 4: THE QUESTION -->
+<section class="page" id="page4">
+  <div class="card">
+    <div class="emoji">💌🎀</div>
+    <h1>Aarushka...</h1>
+    <p class="hand" style="font-size:34px">
+      Will you be my forever? ♾️🎀🧿
+    </p>
+
+    <button class="primary" onclick="showPage(5)">
+      YES! 💗
+    </button>
+
+    <button class="secondary" onclick="sayNo()">
+      No
+    </button>
+
+    <p id="noMessage">
+      That's okay too. Your feelings matter. 🌷
+    </p>
+
+    <button class="secondary" onclick="toggleLetter()">
+      Read a little note 💌
+    </button>
+
+    <div class="note" id="letter" style="display:none">
+      <h2>♡ a tiny note for you ♡</h2>
+      <p>
+        Aarushkaaa! 🎀
+        <br><br>
+        I'm really glad our paths crossed.
+        Even the smallest conversations with you
+        become special memories.
+        <br><br>
+        I hope we keep laughing, annoying each other
+        and making countless beautiful memories.
+        <br><br>
+        You are someone I'd love to keep close. ♾️
+      </p>
+      <p class="signature">— Yuvraj ♡</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 5: YES -->
+<section class="page" id="page5">
+  <div class="card">
+    <div class="emoji">😭💗🎀</div>
+    <h1>YOU SAID YES!</h1>
+    <p class="hand">
+      Okayyy, this just made my day!
+      Here's to more smiles, silly conversations
+      and beautiful memories together. ♡
+    </p>
+    <div class="emoji">🧿♾️🌷</div>
+    <p class="hand">Forever starts with a beautiful memory.</p>
+    <button class="secondary" onclick="showPage(4)">
+      Read my little note 💌
+    </button>
+    <div class="footer">Made with ♡, just for Aarushka</div>
+  </div>
+</section>
+
+<script>
+function showPage(number) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById('page' + number).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function sayNo() {
+  document.getElementById('noMessage').style.display = 'block';
+}
+
+function toggleLetter() {
+  const letter = document.getElementById('letter');
+
+  letter.style.display =
+    letter.style.display === 'none' ? 'block' : 'none';
+}
+
+// Floating hearts and bows
+const decorations = ['♡', '🎀', '💗', '✨', '🌷'];
+
+function createDecoration() {
+  const item = document.createElement('div');
+  item.className = 'heart';
+  item.textContent =
+    decorations[Math.floor(Math.random() * decorations.length)];
+
+  item.style.left = Math.random() * 100 + 'vw';
+  item.style.animationDuration = (5 + Math.random() * 5) + 's';
+
+  document.body.appendChild(item);
+
+  setTimeout(() => item.remove(), 10000);
+}
+
+setInterval(createDecoration, 650);
+</script>
+
+</body>
+</html>
+
